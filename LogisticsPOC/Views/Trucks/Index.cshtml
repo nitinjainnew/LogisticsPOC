@@ -1,0 +1,44 @@
+@model IEnumerable<LogisticsPOC.Models.Truck>
+
+@{
+    ViewData["Title"] = "Trucks";
+}
+
+<h1>Trucks Management</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Register New Truck</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+  <th>ID</th>
+       <th>Truck Number</th>
+ <th>Status</th>
+  <th>Driver Name</th>
+ <th>Capacity (kg)</th>
+        <th>Created Date</th>
+         <th>Actions</th>
+   </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+        <td>@item.Id</td>
+<td>@item.TruckNumber</td>
+       <td>
+    <span class="badge bg-@(item.TruckStatus == "Available" ? "success" : item.TruckStatus == "Occupied" ? "warning" : "danger")">
+@item.TruckStatus
+    </span>
+    </td>
+      <td>@item.DriverName</td>
+<td>@item.Capacity</td>
+     <td>@item.CreatedDate.ToString("yyyy-MM-dd HH:mm")</td>
+         <td>
+    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+   </td>
+  </tr>
+}
+ </tbody>
+</table>

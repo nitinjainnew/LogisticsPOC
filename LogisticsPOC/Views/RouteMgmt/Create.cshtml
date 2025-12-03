@@ -1,0 +1,54 @@
+@model LogisticsPOC.Models.Route
+
+@{
+    ViewData["Title"] = "Create Route";
+}
+
+<h1>Create New Route</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+   <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+  <label asp-for="RouteName" class="control-label"></label>
+      <input asp-for="RouteName" class="form-control" />
+    <span asp-validation-for="RouteName" class="text-danger"></span>
+   </div>
+     <div class="form-group mb-3">
+       <label asp-for="RouteStatus" class="control-label"></label>
+        <select asp-for="RouteStatus" class="form-control">
+        <option value="Planned">Planned</option>
+   <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+  </select>
+        <span asp-validation-for="RouteStatus" class="text-danger"></span>
+       </div>
+   <div class="form-group mb-3">
+    <label asp-for="DepartureDateTime" class="control-label"></label>
+       <input asp-for="DepartureDateTime" class="form-control" type="datetime-local" />
+ <span asp-validation-for="DepartureDateTime" class="text-danger"></span>
+   </div>
+  <div class="form-group mb-3">
+ <label asp-for="EstimatedArrivalDateTime" class="control-label"></label>
+          <input asp-for="EstimatedArrivalDateTime" class="form-control" type="datetime-local" />
+    <span asp-validation-for="EstimatedArrivalDateTime" class="text-danger"></span>
+ </div>
+   <div class="form-group mb-3">
+     <label asp-for="TruckId" class="control-label">Assign Truck (Optional)</label>
+       <select asp-for="TruckId" class="form-control" asp-items="ViewBag.TruckId">
+        <option value="">-- Select Truck (Optional) --</option>
+    </select>
+</div>
+   <div class="form-group">
+   <input type="submit" value="Create" class="btn btn-primary" />
+     <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+   </form>
+  </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

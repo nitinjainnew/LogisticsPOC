@@ -1,0 +1,46 @@
+@model IEnumerable<LogisticsPOC.Models.Route>
+
+@{
+    ViewData["Title"] = "Routes";
+}
+
+<h1>Routes Management</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Route</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+  <th>ID</th>
+   <th>Route Name</th>
+      <th>Status</th>
+  <th>Truck</th>
+     <th>Loads Count</th>
+    <th>Departure Date</th>
+   <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+   <tr>
+          <td>@item.Id</td>
+   <td>@item.RouteName</td>
+      <td>
+    <span class="badge bg-@(item.RouteStatus == "Planned" ? "info" : item.RouteStatus == "In Progress" ? "primary" : "success")">
+     @item.RouteStatus
+     </span>
+          </td>
+        <td>@(item.Truck?.TruckNumber ?? "Not Assigned")</td>
+ <td>@item.RouteLoads.Count</td>
+  <td>@item.DepartureDateTime.ToString("yyyy-MM-dd HH:mm")</td>
+       <td>
+        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+        <a asp-action="AssignLoads" asp-route-id="@item.Id" class="btn btn-sm btn-success">Manage Loads</a>
+       <a asp-action="ChangeTruck" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Change Truck</a>
+        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+  </td>
+      </tr>
+}
+    </tbody>
+</table>
